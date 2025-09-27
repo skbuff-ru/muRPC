@@ -1,0 +1,42 @@
+Source: murpc
+Section: libdevel
+Priority: optional
+Maintainer: Maxim Uvarov <maxim@example.com>
+Build-Depends: cmake,
+               debhelper-compat (= 13),
+               dh-sequence-cmake,
+
+               rapidjson-dev,
+               libtcmalloc-minimal4 | libtcmalloc4,
+               pkg-config
+Standards-Version: 4.6.0
+Homepage: https://github.com/your-repo/murpc
+Vcs-Git: https://github.com/your-repo/murpc.git
+Vcs-Browser: https://github.com/your-repo/murpc
+
+Package: libmurpc
+Architecture: any-amd64
+Multi-Arch: same
+Depends: ${shlibs:Depends}, ${misc:Depends},
+
+Description: muRPC C++ Remote Procedure Call Library
+ muRPC is a lightweight C++ Remote Procedure Call (RPC) library that provides
+ JSON-RPC functionality. It enables developers to create client-server
+ applications with simple method calls over the network using JSON as the
+ data interchange format.
+ .
+ This package contains the runtime library needed to run applications
+ built with muRPC.
+
+Package: murpc
+Architecture: any-amd64
+Depends: ${shlibs:Depends}, ${misc:Depends},
+         libmurpc
+Description: muRPC C++ Remote Procedure Call Library - Examples and Utilities
+ This package contains example client and server applications, utilities,
+ and configuration files demonstrating the usage of the muRPC library.
+ .
+ Included files:
+  - muRPC-server: Example server implementation
+  - mu_busctl: Utility tool for interacting with muRPC servers
+  - server.json: Example configuration file for the server

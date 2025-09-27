@@ -1,0 +1,10 @@
+murpc (1.0-1) unstable; urgency=low
+
+  * Initial release of muRPC C++ RPC library
+  * Provides JSON-RPC functionality with client-server architecture
+  * Includes example server and mu_busctl utility tool
+  * Supports both nlohmann and RapidJSON backends
+  * Includes CMake package configuration for easy integration
+  * Adds pkg-config support for build system integration
+
+ -- Maxim Uvarov <maxim@example.com>  Fri, 24 Oct 2025 17:30:00 +0300

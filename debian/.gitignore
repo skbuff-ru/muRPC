@@ -1,0 +1,33 @@
+# Debian packaging build artifacts
+*.deb
+*.ddeb
+*.changes
+*.buildinfo
+*.dsc
+*.tar.xz
+*.tar.gz
+
+# Build directories
+obj-*/
+build/
+*-build/
+build_*/
+
+# Debhelper files
+debian/files
+debian/*.substvars
+debian/*.log
+debian/debhelper-build-stamp
+debian/debhelper-logger.json
+
+# Temporary directories
+debian/tmp/
+debian/.debhelper/
+debian/libmurpc/
+debian/murpc/
+debian/libmurpc0/
+debian/libmurpc-dev/
+debian/murpc-examples/
+
+# Logs
+*.log

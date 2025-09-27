@@ -1,0 +1,12 @@
+# muRPCConfig.cmake.in
+@PACKAGE_INIT@
+
+include(CMakeFindDependencyMacro)
+
+# Find dependencies
+find_dependency(Threads)
+
+# Include the exported targets
+include("${CMAKE_CURRENT_LIST_DIR}/muRPCTargets.cmake")
+
+check_required_components(muRPC)

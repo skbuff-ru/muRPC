@@ -1,0 +1,3 @@
+usr/bin/muRPC-server
+usr/bin/mu_busctl
+etc/murpc/server.json

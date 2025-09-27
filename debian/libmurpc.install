@@ -1,0 +1,4 @@
+usr/lib/*/libmuRPC.so
+usr/include/muRPC/
+usr/lib/*/cmake/muRPC/
+usr/lib/*/pkgconfig/muRPC.pc

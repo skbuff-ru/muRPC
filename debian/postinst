@@ -1,0 +1,12 @@
+#!/bin/bash
+# postinst script for murpc
+set -e
+
+#DEBHELPER#
+
+# Update ldconfig cache after library installation
+if [ "$1" = "configure" ]; then
+    ldconfig
+fi
+
+# End of file

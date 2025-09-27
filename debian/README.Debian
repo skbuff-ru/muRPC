@@ -1,0 +1,69 @@
+# Debian Packaging for muRPC
+
+This directory contains the Debian packaging files for the muRPC library.
+
+## Building the Debian Binary Packages
+
+From the project root directory (one level up from this debian directory):
+
+```bash
+# Install build dependencies
+sudo apt update
+sudo apt install cmake debhelper-compat dh-sequence-cmake rapidjson-dev libtcmalloc-minimal4 \
+                 pkg-config
+
+# Build the binary packages
+dpkg-buildpackage -us -uc
+```
+
+or
+
+```bash
+debuild -us -uc
+```
+
+## Building the Debian Source Package
+
+To create a Debian source package that can be distributed or uploaded to a repository:
+
+1. Ensure you have the required build dependencies installed (see above)
+
+2. Create the original source tarball (if not already present):
+   ```bash
+   # From the parent directory of the source code
+   cd ..
+   tar --exclude='.git' --exclude='debian' --exclude='*.tar.gz' \
+       --exclude='*.orig.tar.gz' --exclude='*.dsc' --exclude='*.changes' \
+       --exclude='*.buildinfo' --exclude='*.deb' --exclude='*.ddeb' \
+       -czf murpc_1.0.orig.tar.gz muRPC_deb.git --transform 's,^,murpc-1.0/,'
+   ```
+
+3. Build the source package:
+   ```bash
+   # Go back to the source directory
+   cd muRPC_deb.git
+   
+   # Build the source package only
+   dpkg-buildpackage -S -us -uc
+   ```
+
+The resulting source package will include:
+- `murpc_1.0-1.dsc` - Source control file
+- `murpc_1.0-1.debian.tar.xz` - Debian packaging files
+- `murpc_1.0.orig.tar.gz` - Original source code
+- `murpc_1.0-1_source.changes` - Changes information
+- `murpc_1.0-1_source.buildinfo` - Build information
+
+## Package Contents
+This packaging creates two Debian packages:
+
+1. **libmurpc** - Runtime library and development files
+   - Shared library: `/usr/lib/x86_64-linux-gnu/libmuRPC.so`
+   - Header files: `/usr/include/muRPC/`
+   - CMake configs: `/usr/lib/x86_64-linux-gnu/cmake/muRPC/`
+   - pkg-config file: `/usr/lib/x86_64-linux-gnu/pkgconfig/muRPC.pc`
+
+2. **murpc** - Server, utilities, and configuration
+   - Server: `/usr/bin/muRPC-server`
+   - Utility tool: `/usr/bin/mu_busctl`
+   - Configuration file: `/etc/murpc/server.json`

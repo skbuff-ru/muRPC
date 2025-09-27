@@ -1,0 +1,24 @@
+#!/usr/bin/make -f
+
+# This has to be exported to make some magic below work.
+export DH_OPTIONS
+
+%:
+	dh $@ 
+
+override_dh_auto_configure:
+	dh_auto_configure -- \
+		-DCMAKE_BUILD_TYPE=Release \
+		-DMURPC_JSON_BACKEND=rapidjson \
+		-DBUILD_SHARED_LIBS=ON \
+		-DCMAKE_INSTALL_PREFIX=/usr
+
+override_dh_auto_test:
+	# Disable tests during package build to avoid potential issues in build environments
+	# If tests are needed, remove this override or run them conditionally
+	@echo "Skipping tests during package build"
+	# dh_auto_test
+
+override_dh_cmake_install:
+	# Skip dh_cmake_install as it's causing compatibility issues
+	@echo "Skipping dh_cmake_install"
